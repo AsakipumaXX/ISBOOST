@@ -99,7 +99,7 @@ footer p + p { margin-top: .5rem; }
       <div>
         <h3>ISBOOST Pro</h3>
         <p class="price" id="price">R$ 29,90</p>
-        <p>Pagamento único, sem mensalidade.</p>
+        <p>Pagamento único, sem mensalidade. Vale para um PC.</p>
         <ul>
           <li>Controle da placa de vídeo NVIDIA: energia, ventoinha e clock com limites seguros</li>
           <li>Ajustes avançados do Windows, cada um com aviso de risco e botão de desfazer</li>
@@ -108,14 +108,15 @@ footer p + p { margin-top: .5rem; }
         </ul>
 
         <p id="closed">As vendas do Pro abrem em breve. A versão grátis já está disponível.</p>
+        <a class="btn" id="shop" hidden>Comprar com Pix</a>
         <form id="buy" hidden>
           <label for="email">Seu e-mail</label>
           <input id="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-help">
-          <p class="small" id="email-help">Vai para o Mercado Pago, que processa o Pix. Ao pagar, você aceita as <a href="#condicoes">condições de compra</a>.</p>
+          <p class="small" id="email-help">Confira bem: é com este e-mail que você ativa o Pro. Ele também vai para o Mercado Pago, que processa o Pix. Ao pagar, você aceita as <a href="#condicoes">condições de compra</a>.</p>
           <button class="btn">Pagar com Pix</button>
         </form>
         <div id="pix" hidden>
-          <p>Abra o app do seu banco e leia o QR Code, ou use o código copia e cola. A chave aparece aqui assim que o Pix cair.</p>
+          <p>Abra o app do seu banco e leia o QR Code, ou use o código copia e cola. A confirmação aparece aqui assim que o Pix cair.</p>
           <img id="qr" alt="QR Code do Pix">
           <label for="code">Pix copia e cola</label>
           <textarea id="code" rows="3" readonly></textarea>
@@ -124,12 +125,12 @@ footer p + p { margin-top: .5rem; }
           <p class="small" id="wait" role="status" style="margin-top:.75rem">Aguardando o pagamento…</p>
         </div>
         <div id="done" hidden>
-          <p role="status"><b>Pagamento confirmado.</b> Esta é a sua chave. Guarde uma cópia.</p>
-          <label for="key" style="margin-top:1rem">Chave do ISBOOST Pro</label>
+          <p role="status"><b>Pagamento confirmado.</b> No ISBOOST, abra Configurações, digite o e-mail da compra em ISBOOST Pro e clique em Ativar.</p>
+          <label for="key" style="margin-top:1rem">Chave reserva, se você errou o e-mail</label>
           <textarea id="key" rows="4" readonly></textarea>
           <button class="btn" type="button" data-copy="key">Copiar chave</button>
-          <button class="btn line" type="button" data-reset>Comprar outra chave</button>
-          <p class="small" style="margin-top:.75rem">No ISBOOST, abra Configurações, cole a chave em ISBOOST Pro e clique em Ativar. <span id="order"></span></p>
+          <button class="btn line" type="button" data-reset>Comprar para outro PC</button>
+          <p class="small" style="margin-top:.75rem">Guarde uma cópia: ela prova a sua compra. <span id="order"></span></p>
         </div>
         <p id="msg" role="alert" hidden></p>
       </div>
@@ -140,7 +141,9 @@ footer p + p { margin-top: .5rem; }
     <h2>Antes de comprar</h2>
     <div style="margin-top:2rem">
       <details><summary>Quanto FPS eu vou ganhar?</summary><p>Depende do PC e do jogo, e pode ser nada. Por isso a versão grátis traz o medidor: teste antes de comprar o Pro.</p></details>
-      <details><summary>Como a chave funciona?</summary><p>É para uso pessoal, nos seus próprios computadores. Funciona sem internet e não expira. Não pode ser revendida nem publicada.</p></details>
+      <details><summary>Como eu ativo o Pro?</summary><p>Digite no ISBOOST o e-mail que você usou na compra. Cada compra vale para um PC e não expira. Só a ativação precisa de internet.</p></details>
+      <details><summary>E se eu formatar ou trocar de PC?</summary><p>Formatou o mesmo PC: ative de novo com o mesmo e-mail. Vai trocar de PC: clique antes em "Remover deste PC" no antigo e ative no novo. Se o antigo não liga mais ou a placa-mãe mudou, fale com o suporte com o número do pedido.</p></details>
+      <details><summary>Quais dados ficam guardados?</summary><p>O e-mail da compra, o número do pedido e um código do PC ativado, que não revela o número de série. Eles servem só para a ativação. O pagamento fica com o Mercado Pago.</p></details>
       <details><summary>E se eu me arrepender?</summary><p>Você tem 7 dias depois da compra para desistir e receber o valor de volta, sem precisar explicar. <span id="contact">O contato aparece aqui quando as vendas abrirem.</span></p></details>
       <details><summary>O Windows avisou que o programa é desconhecido. É normal?</summary><p>Sim, porque o instalador ainda não tem certificado de empresa. Baixe só pelo link desta página. Depois, clique em "Mais informações" e em "Executar assim mesmo".</p></details>
       <details><summary>Os ajustes têm risco?</summary><p>Alguns têm. O programa mostra o nível de cada um e guarda o valor original para desfazer. Os avançados podem desligar proteções e atualizações do Windows: use só os que você entende.</p></details>
@@ -219,7 +222,7 @@ $("buy").addEventListener("submit", async (e) => {
   b.disabled = false;
 });
 document.querySelectorAll("[data-reset]").forEach((b) => b.addEventListener("click", () => {
-  if (confirm("Este pedido sai desta página. Se você já pagou, copie a chave antes. Continuar?")) reset();
+  if (confirm("Este pedido sai desta página. Se você já pagou, copie a chave reserva antes. Continuar?")) reset();
 }));
 document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
   const t = $(b.dataset.copy), label = b.textContent;
@@ -235,7 +238,13 @@ api("api/loja").then((s) => {
   $("contact").textContent = `Peça por ${s.contato} com o número do pedido.`;
   const p = saved();
   p ? showPix(p) : show("buy");
-}).catch(() => {}); // sem a loja (página de apresentação), fica o aviso de "em breve"
+}).catch(async () => { // página de apresentação: aponta para a loja, se ela já abriu
+  const { loja } = await (await fetch("loja.json")).json();
+  if (!loja.startsWith("https://")) return;
+  $("shop").href = loja + "/#pro";
+  $("shop").hidden = false;
+  $("closed").hidden = true;
+}).catch(() => {});
 </script>
 </body>
 </html>
