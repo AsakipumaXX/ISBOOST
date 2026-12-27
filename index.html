@@ -48,8 +48,9 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem) 0; }
 label { display: block; font-weight: 600; margin-bottom: .35rem; }
 input, textarea { width: 100%; min-height: 48px; padding: .6rem .8rem; background: var(--bg); color: var(--text); border: 1px solid #6b7280; border-radius: 2px; font: 1rem "Cascadia Mono", Consolas, monospace; }
 textarea { resize: vertical; word-break: break-all; }
-form .btn, #pix .btn, #card .btn, #done .btn { margin-top: .75rem; }
+form .btn, #pix .btn, #done .btn { margin-top: .75rem; }
 #pix img { width: 220px; height: 220px; background: #fff; padding: 10px; display: block; margin-block: 1rem; }
+#card { margin-bottom: 1.25rem; }
 #msg { color: var(--bad); margin-top: .75rem; }
 details { border-top: 1px solid var(--line); padding-block: 1rem; }
 summary { cursor: pointer; font-weight: 600; }
@@ -98,8 +99,8 @@ footer p + p { margin-top: .5rem; }
       </div>
       <div>
         <h3>ISBOOST Pro</h3>
-        <p class="price"><span id="price">R$ 15,00</span> no Pix</p>
-        <p>ou <span id="price-card">R$ 19,90</span> no cartão. No Pix você paga <span id="off">R$ 4,90</span> a menos.</p>
+        <p class="price"><span data-price="pix">R$ 15,00</span> no Pix</p>
+        <p>ou <span data-price="card">R$ 19,90</span> no cartão. No Pix você paga <span id="off">R$ 4,90</span> a menos.</p>
         <p>Pagamento único, sem mensalidade. Vale para um PC.</p>
         <ul>
           <li>Controle da placa de vídeo NVIDIA: energia, ventoinha e clock com limites seguros</li>
@@ -110,12 +111,15 @@ footer p + p { margin-top: .5rem; }
 
         <p id="closed">As vendas do Pro abrem em breve. A versão grátis já está disponível.</p>
         <a class="btn" id="shop" hidden>Comprar o Pro</a>
+        <div id="card" hidden>
+          <p role="status">Já pagou com cartão? A confirmação aparece aqui sozinha. Se ainda não pagou, <a id="card-link">volte ao pagamento com cartão</a> ou escolha de novo abaixo.</p>
+        </div>
         <form id="buy" hidden>
           <label for="email">Seu e-mail</label>
           <input id="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-help">
           <p class="small" id="email-help">Confira bem: é com este e-mail que você ativa o Pro. Ele também vai para o Mercado Pago, que processa o pagamento. Ao pagar, você aceita as <a href="#condicoes">condições de compra</a>.</p>
-          <button class="btn" value="pix">Pagar com Pix</button>
-          <button class="btn line" value="cartao">Pagar com cartão</button>
+          <button class="btn" value="pix">Pagar <span data-price="pix">R$ 15,00</span> no Pix</button>
+          <button class="btn line" value="cartao">Pagar <span data-price="card">R$ 19,90</span> no cartão</button>
         </form>
         <div id="pix" hidden>
           <p>Abra o app do seu banco e leia o QR Code, ou use o código copia e cola. A confirmação aparece aqui assim que o Pix cair.</p>
@@ -125,11 +129,6 @@ footer p + p { margin-top: .5rem; }
           <button class="btn" type="button" data-copy="code">Copiar código Pix</button>
           <button class="btn line" type="button" data-reset>Começar outro pedido</button>
           <p class="small" id="wait" role="status" style="margin-top:.75rem">Aguardando o pagamento…</p>
-        </div>
-        <div id="card" hidden>
-          <p role="status">Aguardando a confirmação do cartão. Ela aparece aqui sozinha.</p>
-          <a class="btn" id="card-link">Abrir o pagamento</a>
-          <button class="btn line" type="button" data-reset>Começar outro pedido</button>
         </div>
         <div id="done" hidden>
           <p role="status"><b>Pagamento confirmado.</b> No ISBOOST, abra Configurações, digite o e-mail da compra em ISBOOST Pro e clique em Ativar.</p>
@@ -166,7 +165,7 @@ footer p + p { margin-top: .5rem; }
 
 <script>
 const $ = (id) => document.getElementById(id);
-const show = (id) => ["closed", "buy", "pix", "card", "done"].forEach((x) => { $(x).hidden = x !== id; });
+const show = (...ids) => ["closed", "buy", "pix", "card", "done"].forEach((x) => { $(x).hidden = !ids.includes(x); });
 const fail = (t) => { $("msg").textContent = t || ""; $("msg").hidden = !t; };
 const saved = () => JSON.parse(localStorage.getItem("isboost-pedido") || "null");
 let timer;
@@ -187,7 +186,7 @@ function reset() {
 function showOrder(p) {
   if (p.url) {
     $("card-link").href = p.url;
-    show("card");
+    show("card", "buy"); // o cartão não foi pago ainda: o Pix continua à mão
     return check();
   }
   $("qr").src = "data:image/png;base64," + p.imagem;
@@ -247,8 +246,7 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
 api("api/loja").then((s) => {
   if (!s.aberta) return;
   const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  $("price").textContent = brl(s.preco);
-  $("price-card").textContent = brl(s.precoCartao);
+  document.querySelectorAll("[data-price]").forEach((e) => { e.textContent = brl(e.dataset.price === "pix" ? s.preco : s.precoCartao); });
   $("off").textContent = brl(s.precoCartao - s.preco);
   $("seller").textContent = "Vendido por " + s.vendedor.join(" · ") + " · " + s.contato;
   $("seller").hidden = false;
