@@ -112,14 +112,14 @@ footer p + p { margin-top: .5rem; }
         <p id="closed">As vendas do Pro abrem em breve. A versão grátis já está disponível.</p>
         <a class="btn" id="shop" hidden>Comprar o Pro</a>
         <div id="card" hidden>
-          <p role="status">Já pagou com cartão? A confirmação aparece aqui sozinha. Se ainda não pagou, <a id="card-link">volte ao pagamento com cartão</a> ou escolha de novo abaixo.</p>
+          <p role="status">Já pagou com cartão? A confirmação aparece aqui sozinha. Se ainda não pagou, <a id="card-link">volte ao pagamento de <span data-price="card">R$ 19,90</span> com cartão</a> ou escolha de novo abaixo.</p>
         </div>
         <form id="buy" hidden>
           <label for="email">Seu e-mail</label>
           <input id="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-help">
           <p class="small" id="email-help">Confira bem: é com este e-mail que você ativa o Pro. Ele também vai para o Mercado Pago, que processa o pagamento. Ao pagar, você aceita as <a href="#condicoes">condições de compra</a>.</p>
-          <button class="btn" value="pix">Pagar <span data-price="pix">R$ 15,00</span> no Pix</button>
-          <button class="btn line" value="cartao">Pagar <span data-price="card">R$ 19,90</span> no cartão</button>
+          <button class="btn" value="pix"><span>Pagar <span data-price="pix">R$ 15,00</span> no Pix</span></button>
+          <button class="btn line" value="cartao"><span>Pagar <span data-price="card">R$ 19,90</span> no cartão</span></button>
         </form>
         <div id="pix" hidden>
           <p>Abra o app do seu banco e leia o QR Code, ou use o código copia e cola. A confirmação aparece aqui assim que o Pix cair.</p>
@@ -168,7 +168,15 @@ const $ = (id) => document.getElementById(id);
 const show = (...ids) => ["closed", "buy", "pix", "card", "done"].forEach((x) => { $(x).hidden = !ids.includes(x); });
 const fail = (t) => { $("msg").textContent = t || ""; $("msg").hidden = !t; };
 const saved = () => JSON.parse(localStorage.getItem("isboost-pedido") || "null");
+const cards = () => JSON.parse(localStorage.getItem("isboost-cartoes") || "[]");
+const OFFLINE = "Sem resposta agora. Se você já pagou, deixe esta página aberta: ela tenta de novo sozinha.";
 let timer;
+
+// O cartão pode ser pago depois que a pessoa trocou para o Pix: a página continua conferindo os últimos.
+function keepCard() {
+  const p = saved();
+  if (p?.url) localStorage.setItem("isboost-cartoes", JSON.stringify([...cards(), p.ref].slice(-3)));
+}
 
 async function api(path, body) {
   const r = await fetch(path, body && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -178,9 +186,11 @@ async function api(path, body) {
 }
 
 function reset() {
-  clearTimeout(timer);
+  if ($("done").hidden) keepCard();
+  else localStorage.removeItem("isboost-cartoes");
   localStorage.removeItem("isboost-pedido");
   show("buy");
+  check();
 }
 
 function showOrder(p) {
@@ -198,22 +208,26 @@ function showOrder(p) {
 async function check() {
   clearTimeout(timer);
   const p = saved();
-  if (!p) return;
+  const orders = [...(p ? [p] : []), ...cards().map((ref) => ({ ref }))];
+  if (!orders.length) return;
   try {
-    const d = await api("api/pedido?" + new URLSearchParams(p.id ? { id: p.id, ref: p.ref } : { ref: p.ref }));
-    if (saved()?.ref !== p.ref) return; // a pessoa trocou de pedido durante a consulta
-    fail();
-    if (d.chave) {
-      $("key").value = d.chave;
-      $("order").textContent = `Pedido ${d.id}.`;
+    const found = await Promise.all(orders.map((o) => api("api/pedido?" + new URLSearchParams(o.id ? { id: o.id, ref: o.ref } : { ref: o.ref }))));
+    if (saved()?.ref !== p?.ref) return; // a pessoa trocou de pedido durante a consulta
+    if ($("msg").textContent === OFFLINE) fail();
+    const paid = found.find((d) => d.chave);
+    if (paid) {
+      $("key").value = paid.chave;
+      $("order").textContent = `Pedido ${paid.id}.`;
       return show("done");
     }
-    if (["cancelled", "rejected", "refunded", "charged_back"].includes(d.status)) {
+    const d = found[0];
+    if (p && ["cancelled", "rejected", "refunded", "charged_back"].includes(d.status)) {
       reset();
       return fail(d.status === "refunded" ? "Este pedido foi devolvido." : "Este Pix venceu ou foi cancelado. Gere outro para comprar.");
     }
   } catch (e) {
-    fail("Sem resposta agora. Se você já pagou, deixe esta página aberta: ela tenta de novo sozinha.");
+    if (saved()?.ref !== p?.ref) return;
+    fail(OFFLINE);
   }
   timer = setTimeout(check, 5000);
 }
@@ -226,6 +240,7 @@ $("buy").addEventListener("submit", async (e) => {
   fail();
   try {
     const p = await api("api/" + how, { email: $("email").value.trim() });
+    keepCard();
     localStorage.setItem("isboost-pedido", JSON.stringify(p));
     showOrder(p);
     if (p.url) location.href = p.url;
@@ -252,7 +267,9 @@ api("api/loja").then((s) => {
   $("seller").hidden = false;
   $("contact").textContent = `Peça por ${s.contato} com o número do pedido.`;
   const p = saved();
-  p ? showOrder(p) : show("buy");
+  if (p) return showOrder(p);
+  show("buy");
+  check();
 }).catch(async () => { // página de apresentação: aponta para a loja, se ela já abriu
   const { loja } = await (await fetch("loja.json")).json();
   if (!loja.startsWith("https://")) return;
