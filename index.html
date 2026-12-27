@@ -47,9 +47,14 @@ section { padding-block: clamp(3.5rem, 8vw, 6rem) 0; }
 .plans li { margin-block: .4rem; }
 label { display: block; font-weight: 600; margin-bottom: .35rem; }
 input, textarea { width: 100%; min-height: 48px; padding: .6rem .8rem; background: var(--bg); color: var(--text); border: 1px solid #6b7280; border-radius: 2px; font: 1rem "Cascadia Mono", Consolas, monospace; }
+fieldset { border: 0; padding: 0; margin: 1rem 0 .25rem; }
+legend { padding: 0; font-weight: 600; margin-bottom: .35rem; }
+fieldset label { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: 0; font-weight: 400; cursor: pointer; }
+fieldset input { width: 20px; min-height: 20px; margin: 0; accent-color: var(--cyan); }
 textarea { resize: vertical; word-break: break-all; }
 form .btn, #pix .btn, #done .btn { margin-top: .75rem; }
 #pix img { width: 220px; height: 220px; background: #fff; padding: 10px; display: block; margin-block: 1rem; }
+.promo { border: 1px solid var(--cyan); padding: .75rem 1rem; margin-block: 1rem; }
 #card { margin-bottom: 1.25rem; }
 #msg { color: var(--bad); margin-top: .75rem; }
 details { border-top: 1px solid var(--line); padding-block: 1rem; }
@@ -100,8 +105,9 @@ footer p + p { margin-top: .5rem; }
       <div>
         <h3>ISBOOST Pro</h3>
         <p class="price"><span data-price="pix">R$ 15,00</span> no Pix</p>
-        <p>ou <span data-price="card">R$ 19,90</span> no cartão. No Pix você paga <span id="off">R$ 4,90</span> a menos.</p>
-        <p>Pagamento único, sem mensalidade. Vale para um PC.</p>
+        <p>Para 1 PC, ou <span data-price="card">R$ 19,90</span> no cartão. No Pix você paga <span id="off">R$ 4,90</span> a menos.</p>
+        <p class="promo"><b>Promoção: até <span data-pcs>5</span> PCs por <span data-price="many">R$ 50,00</span></b>, no Pix ou no cartão. São <span id="off-many">R$ 25,00</span> a menos que <span data-pcs>5</span> licenças de 1 PC no Pix.</p>
+        <p>Pagamento único, sem mensalidade. O preço de <span data-price="pix">R$ 15,00</span> vale para 1 PC.</p>
         <ul>
           <li>Controle da placa de vídeo NVIDIA: energia, ventoinha e clock com limites seguros</li>
           <li>Ajustes avançados do Windows, cada um com aviso de risco e botão de desfazer</li>
@@ -112,16 +118,22 @@ footer p + p { margin-top: .5rem; }
         <p id="closed">As vendas do Pro abrem em breve. A versão grátis já está disponível.</p>
         <a class="btn" id="shop" hidden>Comprar o Pro</a>
         <div id="card" hidden>
-          <p role="status">Já pagou com cartão? A confirmação aparece aqui sozinha. Se ainda não pagou, <a id="card-link">volte ao pagamento de <span data-price="card">R$ 19,90</span> com cartão</a> ou escolha de novo abaixo.</p>
+          <p role="status">Já pagou com cartão? A confirmação aparece aqui sozinha. Se ainda não pagou, <a id="card-link">volte ao pagamento de <span id="card-price">R$ 19,90</span> com cartão</a> ou escolha de novo abaixo.</p>
         </div>
         <form id="buy" hidden>
           <label for="email">Seu e-mail</label>
           <input id="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-help">
           <p class="small" id="email-help">Confira bem: é com este e-mail que você ativa o Pro. Ele também vai para o Mercado Pago, que processa o pagamento. Ao pagar, você aceita as <a href="#condicoes">condições de compra</a>.</p>
-          <button class="btn" value="pix"><span>Pagar <span data-price="pix">R$ 15,00</span> no Pix</span></button>
-          <button class="btn line" value="cartao"><span>Pagar <span data-price="card">R$ 19,90</span> no cartão</span></button>
+          <fieldset>
+            <legend>Para quantos PCs?</legend>
+            <label><input type="radio" name="plano" value="um" checked> 1 PC</label>
+            <label><input type="radio" name="plano" value="varios"> <span>Até <span data-pcs>5</span> PCs, <span data-price="many">R$ 50,00</span> (promoção)</span></label>
+          </fieldset>
+          <button class="btn" value="pix"><span>Pagar <span id="pay-pix">R$ 15,00</span> no Pix</span></button>
+          <button class="btn line" value="cartao"><span>Pagar <span id="pay-card">R$ 19,90</span> no cartão</span></button>
         </form>
         <div id="pix" hidden>
+          <p><b id="pix-sum"></b></p>
           <p>Abra o app do seu banco e leia o QR Code, ou use o código copia e cola. A confirmação aparece aqui assim que o Pix cair.</p>
           <img id="qr" alt="QR Code do Pix">
           <label for="code">Pix copia e cola</label>
@@ -131,11 +143,11 @@ footer p + p { margin-top: .5rem; }
           <p class="small" id="wait" role="status" style="margin-top:.75rem">Aguardando o pagamento…</p>
         </div>
         <div id="done" hidden>
-          <p role="status"><b>Pagamento confirmado.</b> No ISBOOST, abra Configurações, digite o e-mail da compra em ISBOOST Pro e clique em Ativar.</p>
+          <p role="status"><b>Pagamento confirmado.</b> No ISBOOST, abra Configurações, digite o e-mail da compra em ISBOOST Pro e clique em Ativar. No plano de vários PCs, repita em cada um.</p>
           <label for="key" style="margin-top:1rem">Chave reserva, se você errou o e-mail</label>
           <textarea id="key" rows="4" readonly></textarea>
           <button class="btn" type="button" data-copy="key">Copiar chave</button>
-          <button class="btn line" type="button" data-reset>Comprar para outro PC</button>
+          <button class="btn line" type="button" data-reset>Fazer outra compra</button>
           <p class="small" style="margin-top:.75rem">Guarde uma cópia: ela prova a sua compra. <span id="order"></span></p>
         </div>
         <p id="msg" role="alert" hidden></p>
@@ -147,10 +159,10 @@ footer p + p { margin-top: .5rem; }
     <h2>Antes de comprar</h2>
     <div style="margin-top:2rem">
       <details><summary>Quanto FPS eu vou ganhar?</summary><p>Depende do PC e do jogo, e pode ser nada. Por isso a versão grátis traz o medidor: teste antes de comprar o Pro.</p></details>
-      <details><summary>Como eu ativo o Pro?</summary><p>Digite no ISBOOST o e-mail que você usou na compra. Cada compra vale para um PC e não expira. A ativação precisa de internet. Depois, o Pro funciona sem ela: quando há conexão, o programa só confere se a compra foi devolvida.</p></details>
-      <details><summary>E se eu formatar ou trocar de PC?</summary><p>Formatou o mesmo PC: ative de novo com o mesmo e-mail. Vai trocar de PC: clique antes em "Remover deste PC" no antigo e ative no novo. Se o antigo não liga mais ou a placa-mãe mudou, fale com o suporte com o número do pedido.</p></details>
-      <details><summary>Quais dados ficam guardados?</summary><p>O e-mail da compra, o número do pedido e um código do PC ativado, que não revela o número de série. Eles servem só para a ativação e para conferir se a compra foi devolvida. O pagamento fica com o Mercado Pago.</p></details>
-      <details><summary>E se eu me arrepender?</summary><p>Você tem até 7 dias corridos depois da compra para desistir e receber o valor de volta, sem precisar explicar. Com a devolução, o Pro é desligado; a versão grátis continua, e o que você aplicou pode ser desfeito. Se o programa tiver defeito, valem também os prazos da lei. <span id="contact">O contato e os dados do vendedor ficam na página de compra.</span></p></details>
+      <details><summary>Como eu ativo o Pro?</summary><p>Digite no ISBOOST o e-mail que você usou na compra. O plano de 1 PC vale para um PC; o de vários vale para até <span data-pcs>5</span>, todos com o mesmo e-mail. Nenhum dos dois expira. A ativação precisa de internet. Depois, o Pro funciona sem ela: quando há conexão, o programa só confere se a compra foi devolvida.</p></details>
+      <details><summary>E se eu formatar ou trocar de PC?</summary><p>Formatou o mesmo PC: ative de novo com o mesmo e-mail. Vai trocar de PC: clique antes em "Remover deste PC" no antigo e ative no novo. Isso vale nos dois planos: no de vários PCs, remover um libera a vaga dele. Se o antigo não liga mais ou a placa-mãe mudou, fale com o suporte com o número do pedido.</p></details>
+      <details><summary>Quais dados ficam guardados?</summary><p>O e-mail da compra, o número do pedido e um código de cada PC ativado, que não revela o número de série. Eles servem só para a ativação e para conferir se a compra foi devolvida. O pagamento fica com o Mercado Pago.</p></details>
+      <details><summary>E se eu me arrepender?</summary><p>Você tem até 7 dias corridos depois da compra para desistir e receber o valor de volta, sem precisar explicar. Com a devolução, o Pro é desligado em todos os PCs da compra; a versão grátis continua, e o que você aplicou pode ser desfeito. Se o programa tiver defeito, valem também os prazos da lei. <span id="contact">O contato e os dados do vendedor ficam na página de compra.</span></p></details>
       <details><summary>O Windows avisou que o programa é desconhecido. É normal?</summary><p>Sim, porque o instalador ainda não tem certificado de empresa. Baixe só pelo link desta página. Depois, clique em "Mais informações" e em "Executar assim mesmo".</p></details>
       <details><summary>Os ajustes têm risco?</summary><p>Alguns têm. O programa mostra o nível de cada um e guarda o valor original para desfazer. Os avançados podem desligar proteções e atualizações do Windows: use só os que você entende.</p></details>
       <details><summary>Os programas do instalador estão incluídos no preço?</summary><p>Não. Eles são baixados das fontes oficiais e seguem a licença de cada fabricante. Programas pagos continuam exigindo a sua própria licença.</p></details>
@@ -170,7 +182,14 @@ const fail = (t) => { $("msg").textContent = t || ""; $("msg").hidden = !t; };
 const saved = () => JSON.parse(localStorage.getItem("isboost-pedido") || "null");
 const cards = () => JSON.parse(localStorage.getItem("isboost-cartoes") || "[]");
 const OFFLINE = "Sem resposta agora. Se você já pagou, deixe esta página aberta: ela tenta de novo sozinha.";
-let timer;
+const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+let timer, store;
+
+const many = () => document.querySelector("[name=plano]:checked").value === "varios";
+function showPrices() {
+  $("pay-pix").textContent = brl(many() ? store.precoVarios : store.preco);
+  $("pay-card").textContent = brl(many() ? store.precoVarios : store.precoCartao);
+}
 
 // O cartão pode ser pago depois que a pessoa trocou para o Pix: a página continua conferindo os últimos.
 function keepCard() {
@@ -196,11 +215,13 @@ function reset() {
 function showOrder(p) {
   if (p.url) {
     $("card-link").href = p.url;
+    $("card-price").textContent = brl(p.preco ?? store.precoCartao); // pedido salvo antes dos planos não tem preço
     show("card", "buy"); // o cartão não foi pago ainda: o Pix continua à mão
     return check();
   }
   $("qr").src = "data:image/png;base64," + p.imagem;
   $("code").value = p.codigo;
+  $("pix-sum").textContent = p.preco ? `Pix de ${brl(p.preco)}, para ${p.pcs > 1 ? `até ${p.pcs} PCs` : "1 PC"}.` : "";
   show("pix");
   check();
 }
@@ -239,7 +260,7 @@ $("buy").addEventListener("submit", async (e) => {
   buttons.forEach((b) => { b.disabled = true; });
   fail();
   try {
-    const p = await api("api/" + how, { email: $("email").value.trim() });
+    const p = await api("api/" + how, { email: $("email").value.trim(), varios: many() });
     keepCard();
     localStorage.setItem("isboost-pedido", JSON.stringify(p));
     showOrder(p);
@@ -260,8 +281,13 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
 
 api("api/loja").then((s) => {
   if (!s.aberta) return;
-  const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  document.querySelectorAll("[data-price]").forEach((e) => { e.textContent = brl(e.dataset.price === "pix" ? s.preco : s.precoCartao); });
+  store = s;
+  const prices = { pix: s.preco, card: s.precoCartao, many: s.precoVarios };
+  document.querySelectorAll("[data-price]").forEach((e) => { e.textContent = brl(prices[e.dataset.price]); });
+  document.querySelectorAll("[data-pcs]").forEach((e) => { e.textContent = s.pcsVarios; });
+  document.querySelectorAll("[name=plano]").forEach((e) => e.addEventListener("change", showPrices));
+  showPrices();
+  $("off-many").textContent = brl(s.preco * s.pcsVarios - s.precoVarios);
   $("off").textContent = brl(s.precoCartao - s.preco);
   $("seller").textContent = "Vendido por " + s.vendedor.join(" · ") + " · " + s.contato;
   $("seller").hidden = false;
