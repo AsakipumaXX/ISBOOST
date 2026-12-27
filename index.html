@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISBOOST: otimizador de Windows para jogos</title>
+<meta name="description" content="Ajusta o Windows para jogar, mede o FPS antes e depois e desfaz o que mudou. Grátis para Windows 10 e 11, com versão Pro em pagamento único.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="logo.png">
+<style>
+@font-face { font-family: "Russo One"; src: url(RussoOne-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url(ChakraPetch-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url(ChakraPetch-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { color-scheme: dark; --bg: #0b0d11; --panel: #14161b; --line: #2a2e37; --text: #e9ecf0; --soft: #bcc1c9; --cyan: #22e5ff; --ink: #00171b; --bad: #ff8fa3; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 "Chakra Petch", "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+h1, h2 { font-family: "Russo One", "Segoe UI", sans-serif; font-weight: 400; line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 5.4vw, 3.9rem); }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+h3 { font-size: 1.125rem; margin: 0 0 .25rem; }
+p { margin: 0; max-width: 62ch; color: var(--soft); text-wrap: pretty; }
+a { color: var(--cyan); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+header .wrap { display: flex; align-items: center; gap: .75rem; padding-block: 1.1rem; }
+header img { width: 32px; height: 32px; }
+header b { font: 400 1.15rem "Russo One", sans-serif; margin-right: auto; }
+.btn { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: .6rem 1.4rem; border: 1px solid var(--cyan); border-radius: 2px; background: var(--cyan); color: var(--ink); font: 600 1.0625rem "Chakra Petch", sans-serif; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.12); }
+.btn.line { background: none; color: var(--text); border-color: #596070; }
+.btn:disabled { opacity: .55; cursor: progress; }
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) 0; }
+.hero p { font-size: 1.2rem; margin: 1.25rem 0 1.75rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.small, .hero .small { font-size: .9375rem; }
+.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); margin-top: 3rem; }
+section { padding-block: clamp(3.5rem, 8vw, 6rem) 0; }
+.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 3rem; margin-top: 2rem; }
+.list > div { border-top: 1px solid var(--line); padding-block: 1.25rem; }
+.plans { display: grid; grid-template-columns: 1fr 1.35fr; border: 1px solid var(--line); margin-top: 2rem; }
+.plans > div { padding: clamp(1.25rem, 3vw, 2.25rem); min-width: 0; }
+.plans > div + div { background: var(--panel); border-left: 1px solid var(--line); }
+.price { font: 400 2.4rem/1.2 "Russo One", sans-serif; color: var(--text); margin: .25rem 0 .5rem; }
+.plans ul { padding-left: 1.1rem; margin: 1.25rem 0; color: var(--soft); }
+.plans li { margin-block: .4rem; }
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+input, textarea { width: 100%; min-height: 48px; padding: .6rem .8rem; background: var(--bg); color: var(--text); border: 1px solid #6b7280; border-radius: 2px; font: 1rem "Cascadia Mono", Consolas, monospace; }
+textarea { resize: vertical; word-break: break-all; }
+form .btn, #pix .btn, #done .btn { margin-top: .75rem; }
+#pix img { width: 220px; height: 220px; background: #fff; padding: 10px; display: block; margin-block: 1rem; }
+#msg { color: var(--bad); margin-top: .75rem; }
+details { border-top: 1px solid var(--line); padding-block: 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: .6rem; }
+footer { border-top: 1px solid var(--line); margin-top: 5rem; padding-block: 2rem; }
+footer p + p { margin-top: .5rem; }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } .plans > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt=""><b>ISBOOST</b><a href="#pro">Ver o Pro</a></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Deixe o Windows pronto para jogar</h1>
+    <p>O ISBOOST aplica os ajustes, mostra o que mudou e desfaz quando você quiser. Em vez de prometer FPS, ele mede o antes e o depois no seu PC.</p>
+    <div class="row">
+      <a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest">Baixar grátis</a>
+      <a class="btn line" href="#pro">Conhecer o Pro</a>
+    </div>
+    <p class="small" style="margin:1rem 0 0">Windows 10 e 11, 64 bits. Sem cadastro e sem anúncios.</p>
+    <img class="shot" src="app-gamer.png" width="896" height="576" alt="Painel do ISBOOST com uso de CPU, placa de vídeo, memória e temperatura, e os botões do modo de jogo e do modo de desempenho">
+  </div>
+
+  <section>
+    <h2>O que vem na versão grátis</h2>
+    <div class="list">
+      <div><h3>Modo de jogo</h3><p>Um clique aplica os ajustes de risco baixo e tenta criar um ponto de restauração antes. Outro clique desfaz.</p></div>
+      <div><h3>Perfis por jogo</h3><p>Abriu o jogo, o perfil entra: Hz máximo, programas fechados, prioridade. Fechou, o que o perfil mudou é desfeito.</p></div>
+      <div><h3>FPS medido de verdade</h3><p>Compare antes e depois com média, 1% e 0,1% low. O resultado só vale quando passa da margem de erro.</p></div>
+      <div><h3>Verificar meu PC</h3><p>Confere tela, memória, driver, disco, temperatura e mais. Cada aviso vem com uma explicação curta.</p></div>
+      <div><h3>Rede</h3><p>Teste de velocidade, ping por região e comparação de DNS para escolher o que responde mais rápido aí.</p></div>
+      <div><h3>Limpeza</h3><p>Temporários, navegadores e programas que abrem com o Windows, com limpeza agendada se você quiser.</p></div>
+    </div>
+  </section>
+
+  <section id="pro">
+    <h2>Grátis para usar, Pro para ir além</h2>
+    <div class="plans">
+      <div>
+        <h3>Grátis</h3>
+        <p class="price">R$ 0</p>
+        <ul><li>Modo de jogo e modo de desempenho</li><li>Perfis por jogo e histórico de FPS</li><li>Monitor, benchmark e overlay</li><li>Diagnóstico, rede e limpeza</li></ul>
+        <a class="btn line" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest">Baixar grátis</a>
+      </div>
+      <div>
+        <h3>ISBOOST Pro</h3>
+        <p class="price" id="price">R$ 29,90</p>
+        <p>Pagamento único, sem mensalidade.</p>
+        <ul>
+          <li>Controle da placa de vídeo NVIDIA: energia, ventoinha e clock com limites seguros</li>
+          <li>Ajustes avançados do Windows, cada um com aviso de risco e botão de desfazer</li>
+          <li>Instalador de programas: escolha vários e instale de uma vez</li>
+          <li>Relatório do PC em PDF, para quem faz manutenção</li>
+        </ul>
+
+        <p id="closed">As vendas do Pro abrem em breve. A versão grátis já está disponível.</p>
+        <form id="buy" hidden>
+          <label for="email">Seu e-mail</label>
+          <input id="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-help">
+          <p class="small" id="email-help">Vai para o Mercado Pago, que processa o Pix. Ao pagar, você aceita as <a href="#condicoes">condições de compra</a>.</p>
+          <button class="btn">Pagar com Pix</button>
+        </form>
+        <div id="pix" hidden>
+          <p>Abra o app do seu banco e leia o QR Code, ou use o código copia e cola. A chave aparece aqui assim que o Pix cair.</p>
+          <img id="qr" alt="QR Code do Pix">
+          <label for="code">Pix copia e cola</label>
+          <textarea id="code" rows="3" readonly></textarea>
+          <button class="btn" type="button" data-copy="code">Copiar código Pix</button>
+          <button class="btn line" type="button" data-reset>Começar outro pedido</button>
+          <p class="small" id="wait" role="status" style="margin-top:.75rem">Aguardando o pagamento…</p>
+        </div>
+        <div id="done" hidden>
+          <p role="status"><b>Pagamento confirmado.</b> Esta é a sua chave. Guarde uma cópia.</p>
+          <label for="key" style="margin-top:1rem">Chave do ISBOOST Pro</label>
+          <textarea id="key" rows="4" readonly></textarea>
+          <button class="btn" type="button" data-copy="key">Copiar chave</button>
+          <button class="btn line" type="button" data-reset>Comprar outra chave</button>
+          <p class="small" style="margin-top:.75rem">No ISBOOST, abra Configurações, cole a chave em ISBOOST Pro e clique em Ativar. <span id="order"></span></p>
+        </div>
+        <p id="msg" role="alert" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="condicoes">
+    <h2>Antes de comprar</h2>
+    <div style="margin-top:2rem">
+      <details><summary>Quanto FPS eu vou ganhar?</summary><p>Depende do PC e do jogo, e pode ser nada. Por isso a versão grátis traz o medidor: teste antes de comprar o Pro.</p></details>
+      <details><summary>Como a chave funciona?</summary><p>É para uso pessoal, nos seus próprios computadores. Funciona sem internet e não expira. Não pode ser revendida nem publicada.</p></details>
+      <details><summary>E se eu me arrepender?</summary><p>Você tem 7 dias depois da compra para desistir e receber o valor de volta, sem precisar explicar. <span id="contact">O contato aparece aqui quando as vendas abrirem.</span></p></details>
+      <details><summary>O Windows avisou que o programa é desconhecido. É normal?</summary><p>Sim, porque o instalador ainda não tem certificado de empresa. Baixe só pelo link desta página. Depois, clique em "Mais informações" e em "Executar assim mesmo".</p></details>
+      <details><summary>Os ajustes têm risco?</summary><p>Alguns têm. O programa mostra o nível de cada um e guarda o valor original para desfazer. Os avançados podem desligar proteções e atualizações do Windows: use só os que você entende.</p></details>
+      <details><summary>Os programas do instalador estão incluídos no preço?</summary><p>Não. Eles são baixados das fontes oficiais e seguem a licença de cada fabricante. Programas pagos continuam exigindo a sua própria licença.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap small">
+  <p id="seller" hidden></p>
+  <p>© 2026 I.S.Oliveira (Asaki). Todos os direitos reservados. ISBOOST é independente e não tem ligação com Microsoft, NVIDIA ou Mercado Pago.</p>
+</div></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const show = (id) => ["closed", "buy", "pix", "done"].forEach((x) => { $(x).hidden = x !== id; });
+const fail = (t) => { $("msg").textContent = t || ""; $("msg").hidden = !t; };
+const saved = () => JSON.parse(localStorage.getItem("isboost-pedido") || "null");
+let timer;
+
+async function api(path, body) {
+  const r = await fetch(path, body && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.erro);
+  return d;
+}
+
+function reset() {
+  clearTimeout(timer);
+  localStorage.removeItem("isboost-pedido");
+  show("buy");
+}
+
+function showPix(p) {
+  $("qr").src = "data:image/png;base64," + p.imagem;
+  $("code").value = p.codigo;
+  show("pix");
+  check();
+}
+
+async function check() {
+  clearTimeout(timer);
+  const p = saved();
+  if (!p) return;
+  try {
+    const d = await api(`api/pedido?id=${p.id}&ref=${p.ref}`);
+    if (saved()?.id !== p.id) return; // a pessoa trocou de pedido durante a consulta
+    fail();
+    if (d.chave) {
+      $("key").value = d.chave;
+      $("order").textContent = `Pedido ${p.id}.`;
+      return show("done");
+    }
+    if (["cancelled", "rejected", "refunded", "charged_back"].includes(d.status)) {
+      reset();
+      return fail(d.status === "refunded" ? "Este pedido foi devolvido." : "Este Pix venceu ou foi cancelado. Gere outro para comprar.");
+    }
+  } catch (e) {
+    fail("Sem resposta agora. Se você já pagou, deixe esta página aberta: ela tenta de novo sozinha.");
+  }
+  timer = setTimeout(check, 5000);
+}
+
+$("buy").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const b = e.target.querySelector("button");
+  b.disabled = true;
+  fail();
+  try {
+    const p = await api("api/pix", { email: $("email").value.trim() });
+    localStorage.setItem("isboost-pedido", JSON.stringify(p));
+    showPix(p);
+  } catch (err) {
+    fail(err.message || "Não deu para gerar o Pix. Tente de novo.");
+  }
+  b.disabled = false;
+});
+document.querySelectorAll("[data-reset]").forEach((b) => b.addEventListener("click", () => {
+  if (confirm("Este pedido sai desta página. Se você já pagou, copie a chave antes. Continuar?")) reset();
+}));
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  const t = $(b.dataset.copy), label = b.textContent;
+  try { await navigator.clipboard.writeText(t.value); b.textContent = "Copiado"; } catch { t.select(); b.textContent = "Selecionado: use Ctrl+C"; }
+  setTimeout(() => { b.textContent = label; }, 2000);
+}));
+
+api("api/loja").then((s) => {
+  if (!s.aberta) return;
+  $("price").textContent = s.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  $("seller").textContent = "Vendido por " + s.vendedor.join(" · ") + " · " + s.contato;
+  $("seller").hidden = false;
+  $("contact").textContent = `Peça por ${s.contato} com o número do pedido.`;
+  const p = saved();
+  p ? showPix(p) : show("buy");
+}).catch(() => {}); // sem a loja (página de apresentação), fica o aviso de "em breve"
+</script>
+</body>
+</html>
