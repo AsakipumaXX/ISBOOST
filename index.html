@@ -131,7 +131,7 @@ footer p + p { margin-top: .5rem; }
   thead .num { font-size: 1.1rem; }
   thead small { font-size: .8125rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } html:not(.anima) *, html:not(.anima) *::before { animation: none !important; transition: none !important; } }
 :root { --hx: 59.07%; --hy: 52.97%; --hw: 8.39%; --hh: 5.54%; color-scheme: dark; --bg: #0b0c0e; --bar: #0b0c0eee; --panel: #15171a; --promo: #22262a; --field: #0b0c0e; --line: #2c3035; --edge: #858c94; --text: #f1f2f0; --soft: #b4b9be; --ac: #2cc5da; --link: #2cc5da; --ink: #001a1f; --bad: #f28b92; --mode: #dba63a; --modeink: #1c1300; --modetxt: #e6b54e; --puls: #2cc5dacc; --head: Bahnschrift, Inter, "Segoe UI", sans-serif; --luz: #12a5bd; --luz2: #0b4f7d; }
 .modos.jogo { --mode: #2cc5da; --modeink: #001a1f; --modetxt: #2cc5da; }
 .hero { position: relative; padding-top: clamp(2.5rem, 4vw, 4rem); }
@@ -144,6 +144,25 @@ h2 { font-size: clamp(2rem, 3.2vw, 3.1rem); }
 .chaves b { font-size: 1.15rem; }
 .chaves button { padding: .85rem 1.1rem; }
 h1 { font-size: clamp(3.4rem, 7vw, 7.75rem); line-height: .9; letter-spacing: -.03em; }
+.marca { position: relative; display: block; line-height: 0; }
+/* O mesmo logo sem o traço por cima: aparece e some, e só o "_" pisca. */
+.marca img + img { position: absolute; inset: 0; opacity: 0; animation: traco 1.6s infinite; }
+@keyframes traco { 0%, 52% { opacity: 0; } 58%, 94% { opacity: 1; } 100% { opacity: 0; } }
+h1 { position: relative; }
+.ponto, .digita i { color: var(--ac); font-style: normal; }
+.digita { position: absolute; inset: 0; white-space: pre; color: var(--text); }
+.digita.pisca i { animation: pisca .56s steps(1) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+/* Abertura: o título de verdade fica no lugar, invisível. Se o script falhar, a página aparece sozinha. */
+.abre h1, .abre .ponto { color: transparent; }
+.abre h1, .abre .ponto { animation: mostra-cor 0s 6s forwards; }
+.abre .cab > div, .abre .palco, .abre .dica { opacity: 0; transform: translateY(14px); animation: mostra 0s 6s forwards; }
+.abre.entra .cab > div, .abre.entra .palco, .abre.entra .dica { opacity: 1; transform: none; transition: opacity .8s ease-out, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.abre.pronta h1 { color: var(--text); }
+.abre.pronta .ponto { color: var(--ac); }
+.abre.entra .palco { transition-delay: .15s; }
+@keyframes mostra { to { opacity: 1; transform: none; } }
+@keyframes mostra-cor { to { color: var(--text); } }
 .cab p { font-size: 1.2rem; max-width: 46ch; }
 .cab .row { margin-top: 1.4rem; }
 .palco { position: relative; margin-top: clamp(2.5rem, 4vw, 4rem); }
@@ -189,15 +208,23 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#inicio"><img src="logo.png" alt="" width="32" height="32">ISBOOST</a>
+  <a class="brand" href="#inicio"><span class="marca"><img src="logo.png" alt="" width="32" height="32"><img src="logo-vazio.png" alt="" width="32" height="32"></span>ISBOOST</a>
   <nav aria-label="Seções"><a href="#modos">O que muda</a><a href="#recursos">Recursos</a><a href="#pro">Planos</a><a href="#condicoes">Perguntas</a></nav>
   <a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar grátis</a>
 </div></header>
 
 <main id="inicio">
+  <script>
+    // Abertura só na primeira vez da visita, no topo da página e se a pessoa não pediu menos movimento. "?abertura" mostra sempre.
+    try {
+      const root = document.documentElement, quer = new URLSearchParams(location.search).has("abertura");
+      if (quer) root.classList.add("anima");
+      if (quer || (!location.hash && !sessionStorage.abertura && !matchMedia("(prefers-reduced-motion: reduce)").matches)) { sessionStorage.abertura = 1; root.classList.add("abre"); }
+    } catch {}
+  </script>
   <div class="hero"><div class="wrap">
     <div class="cab">
-      <h1>Seu PC<br>no máximo.</h1>
+      <h1>Seu PC<br>no máximo<span class="ponto">.</span></h1>
       <div>
         <p>Para jogar, editar, programar e trabalhar com muita coisa aberta. O ISBOOST ajusta o Windows em um clique, mostra o que mudou e desfaz quando você quiser.</p>
         <div class="row"><a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar grátis</a><a class="btn line" href="#pro">Testar o Pro por 3 dias</a></div>
@@ -210,6 +237,37 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
       </div></div></div>
     <p class="dica small">O botão do <b>modo de desempenho</b> desta tela funciona: clique para ligar e desligar. Windows 10 e 11, 64 bits, sem cadastro e sem anúncios.</p>
   </div></div>
+  <script>
+  if (document.documentElement.classList.contains("abre")) (async () => {
+    const root = document.documentElement, box = document.createElement("span"), txt = document.createElement("span"), cur = document.createElement("i");
+    box.className = "digita pisca"; box.ariaHidden = "true"; cur.textContent = "_"; box.append(txt, cur);
+    const stop = new AbortController(), wait = (ms) => new Promise((ok, no) => { setTimeout(ok, ms); stop.signal.addEventListener("abort", no); });
+    for (const e of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(e, () => stop.abort(), { passive: true, signal: stop.signal });
+    const type = async (t, ms) => {
+      box.classList.remove("pisca");
+      for (const [i, c] of [...t].entries()) { txt.textContent += c; await wait(ms * (c === "\n" ? 2.2 : [1, .7, 1.25, .85][i % 4])); }
+    };
+    try {
+      await Promise.race([document.fonts.ready, wait(500)]);
+      document.querySelector(".cab h1").append(box);
+      await wait(260);
+      await type("IS", 130);
+      box.classList.add("pisca");
+      await wait(840);
+      box.classList.remove("pisca");
+      while (txt.textContent) { txt.textContent = txt.textContent.slice(0, -1); await wait(70); }
+      root.classList.add("entra");
+      await wait(90);
+      await type("Seu PC\nno máximo", 62);
+      await wait(120);
+    } catch { /* rolou, tocou ou digitou: mostra tudo já */ }
+    root.classList.add("entra");
+    box.remove();
+    root.classList.add("pronta"); // o "_" virou o ponto do título
+    setTimeout(() => root.classList.remove("abre", "entra", "pronta"), 1000);
+  })();
+  </script>
+
 
   <section id="modos"><div class="wrap modos">
     <div class="lado">
@@ -492,7 +550,7 @@ api("api/loja").then((s) => {
 const hot = document.querySelector(".hot");
 const ligar = (on) => { hot.setAttribute("aria-pressed", on); document.body.classList.toggle("ligado", on); };
 // Liga sozinho uma vez, para mostrar o que a tela faz; depois é com a pessoa.
-const sozinho = setTimeout(() => ligar(true), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1800);
+const sozinho = setTimeout(() => ligar(true), document.documentElement.classList.contains("abre") ? 3900 : matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1800);
 hot.addEventListener("click", () => { clearTimeout(sozinho); ligar(hot.getAttribute("aria-pressed") !== "true"); });
 document.querySelectorAll("[data-modo]").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("[data-modo]").forEach((x) => x.setAttribute("aria-pressed", x === b));
