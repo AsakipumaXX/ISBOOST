@@ -68,7 +68,7 @@ section { padding-top: clamp(5rem, 10vw, 10rem); }
 .f .txt p { margin-top: 1.25rem; font-size: 1.15rem; }
 .f picture { display: block; }
 .f img { border: 1px solid var(--line); }
-.mais { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 6rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.mais { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem; margin-top: 6rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .mais b { display: block; font: 700 1.3rem var(--head); margin-bottom: .35rem; }
 .nota { margin-top: 2rem; max-width: none; }
 .planos { display: grid; grid-template-columns: 1fr 2.4fr; gap: 3px; margin-top: 3rem; }
@@ -136,7 +136,7 @@ footer p + p { margin-top: .5rem; }
 .modos.jogo { --mode: #2cc5da; --modeink: #001a1f; --modetxt: #2cc5da; }
 @media (max-width: 1000px) { .top nav { display: none; } }
 #tecnicos { --modetxt: var(--ac); }
-#tecnicos .row { margin-top: 1.75rem; }
+#tecnicos .row, #novidades .row { margin-top: 1.75rem; }
 .hero { position: relative; padding-top: clamp(2.5rem, 4vw, 4rem); }
 .cab { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem clamp(2rem, 6vw, 7rem); align-items: end; }
 .wrap { width: min(1320px, 100% - clamp(2.5rem, 8vw, 7rem)); }
@@ -213,7 +213,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inicio"><span class="marca"><img src="logo.png" alt="" width="32" height="32"><img src="logo-vazio.png" alt="" width="32" height="32"></span>ISBOOST</a>
-  <nav aria-label="Seções"><a href="#modos">O que muda</a><a href="#recursos">Recursos</a><a href="#pro">Planos</a><a href="#tecnicos">Para técnicos</a><a href="#condicoes">Perguntas</a></nav>
+  <nav aria-label="Seções"><a href="#modos">O que muda</a><a href="#recursos">Recursos</a><a href="#pro">Planos</a><a href="#tecnicos">Para técnicos</a><a href="#novidades">Novidades</a><a href="#condicoes">Perguntas</a></nav>
   <a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar grátis</a>
 </div></header>
 
@@ -314,6 +314,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
       <p><b>Perfis por jogo.</b> Abriu o jogo, entra o perfil: Hz, prioridade, programas fechados.</p>
       <p><b>Rede.</b> Velocidade, ping por região e comparação de DNS.</p>
       <p><b>Limpeza.</b> Temporários, navegadores e inicialização, com agenda.</p>
+      <p><b>Proteção.</b> Procura vírus com o antivírus do próprio Windows e avisa se ele está desligado.</p>
       <p><b>Info CPU.</b> Processador, memória, placa-mãe e vídeo em uma tela.</p>
     </div>
     <p class="wrap nota">Telas da versão 2.0, com dados de exemplo.</p>
@@ -389,6 +390,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
           <tr><th scope="row">Modo de jogo e modo de desempenho</th><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
           <tr><th scope="row">Perfis por jogo e FPS medido antes e depois</th><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
           <tr><th scope="row">Monitor, diagnóstico, rede e limpeza</th><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
+          <tr><th scope="row">Procurar vírus com o antivírus do Windows</th><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
           <tr><th scope="row">Relatório do PC em PDF</th><td class="no">Não</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
           <tr><th scope="row">Instalador de programas</th><td class="no">Não</td><td>Até 3</td><td>Sem limite</td><td>Sem limite</td></tr>
           <tr><th scope="row">Placa NVIDIA: limite de energia</th><td class="no">Não</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
@@ -414,6 +416,24 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
       <li><span>Ajustes do Windows já aplicados</span><b>Continuam, dá para desfazer</b></li>
       <li><span>Placa de vídeo</span><b>Volta ao padrão</b></li>
     </ul>
+  </div></section>
+
+  <section id="novidades"><div class="wrap modos">
+    <div class="lado">
+      <h2>O que há de novo</h2>
+      <p>Versão atual: <b>2.0, compilação 69</b>, de 28 de dezembro de 2026.</p>
+      <p>Já usa o ISBOOST? Ele avisa quando sai uma versão nova e se atualiza por dentro do programa.</p>
+      <div class="row"><a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar a versão atual</a><a class="btn line" href="https://github.com/AsakipumaXX/ISBOOST/releases" target="_blank" rel="noopener">Todas as versões</a></div>
+    </div>
+    <div>
+      <details open><summary>Compilação 69: Proteção e relatório novo</summary>
+        <p><b>Proteção.</b> Uma tela para procurar vírus com o antivírus do próprio Windows, o Microsoft Defender: verificação rápida, completa, de uma pasta ou antes de o Windows abrir. Ela mostra o que ele encontrou, deixa remover, restaurar ou permitir, e avisa se a proteção está desligada ou desatualizada. No Pro, dá também para desligar a proteção em tempo real e ligar de novo.</p>
+        <p><b>Relatório em PDF mais claro.</b> Frases simples, primeiro o que merece atenção, e o resultado do antivírus incluído. É do Pro e do teste grátis.</p>
+        <p><b>Ícones no menu lateral.</b> Cada seção tem o seu, no visual Comercial.</p>
+      </details>
+      <details><summary>Compilação 65: Pro para técnicos</summary><p>Com um código de técnico, o Pro completo fica liberado no PC do cliente e volta à versão grátis na 3ª reinicialização. <a href="#tecnicos">Veja como funciona</a>.</p></details>
+      <details><summary>Compilação 63: teste grátis do Pro</summary><p>Três dias para testar parte do Pro, sem cartão, uma vez por PC.</p></details>
+    </div>
   </div></section>
 
   <section id="condicoes"><div class="wrap">
