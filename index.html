@@ -157,6 +157,7 @@ h1 { position: relative; }
 .abre h1, .abre .ponto { color: transparent; }
 .abre h1, .abre .ponto { animation: mostra-cor 0s 6s forwards; }
 .abre .cab > div, .abre .palco, .abre .dica { opacity: 0; transform: translateY(14px); animation: mostra 0s 6s forwards; }
+.abre.roda h1, .abre.roda .ponto, .abre.roda .cab > div, .abre.roda .palco, .abre.roda .dica { animation: none; }
 .abre.entra .cab > div, .abre.entra .palco, .abre.entra .dica { opacity: 1; transform: none; transition: opacity .8s ease-out, transform .8s cubic-bezier(.2, .7, .2, 1); }
 .abre.pronta h1 { color: var(--text); }
 .abre.pronta .ponto { color: var(--ac); }
@@ -249,22 +250,24 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
     };
     try {
       await Promise.race([document.fonts.ready, wait(500)]);
+      if (performance.now() > 3000) throw 0; // aparelho ou internet lenta: não faz esperar mais
+      root.classList.add("roda");
       document.querySelector(".cab h1").append(box);
       await wait(260);
-      await type("IS", 130);
+      await type("ISBOOST", 75);
       box.classList.add("pisca");
-      await wait(840);
+      await wait(600);
       box.classList.remove("pisca");
-      while (txt.textContent) { txt.textContent = txt.textContent.slice(0, -1); await wait(70); }
+      while (txt.textContent) { txt.textContent = txt.textContent.slice(0, -1); await wait(32); }
       root.classList.add("entra");
       await wait(90);
       await type("Seu PC\nno máximo", 62);
       await wait(120);
-    } catch { /* rolou, tocou ou digitou: mostra tudo já */ }
+    } catch { /* rolou, tocou, digitou ou demorou: mostra tudo já */ }
     root.classList.add("entra");
     box.remove();
     root.classList.add("pronta"); // o "_" virou o ponto do título
-    setTimeout(() => root.classList.remove("abre", "entra", "pronta"), 1000);
+    setTimeout(() => root.classList.remove("abre", "roda", "entra", "pronta"), 1000);
   })();
   </script>
 
