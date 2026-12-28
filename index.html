@@ -134,6 +134,9 @@ footer p + p { margin-top: .5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } html:not(.anima) *, html:not(.anima) *::before { animation: none !important; transition: none !important; } }
 :root { --hx: 59.07%; --hy: 52.97%; --hw: 8.39%; --hh: 5.54%; color-scheme: dark; --bg: #0b0c0e; --bar: #0b0c0eee; --panel: #15171a; --promo: #22262a; --field: #0b0c0e; --line: #2c3035; --edge: #858c94; --text: #f1f2f0; --soft: #b4b9be; --ac: #2cc5da; --link: #2cc5da; --ink: #001a1f; --bad: #f28b92; --mode: #dba63a; --modeink: #1c1300; --modetxt: #e6b54e; --puls: #2cc5dacc; --head: Bahnschrift, Inter, "Segoe UI", sans-serif; --luz: #12a5bd; --luz2: #0b4f7d; }
 .modos.jogo { --mode: #2cc5da; --modeink: #001a1f; --modetxt: #2cc5da; }
+@media (max-width: 1000px) { .top nav { display: none; } }
+#tecnicos { --modetxt: var(--ac); }
+#tecnicos .row { margin-top: 1.75rem; }
 .hero { position: relative; padding-top: clamp(2.5rem, 4vw, 4rem); }
 .cab { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem clamp(2rem, 6vw, 7rem); align-items: end; }
 .wrap { width: min(1320px, 100% - clamp(2.5rem, 8vw, 7rem)); }
@@ -210,7 +213,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#inicio"><span class="marca"><img src="logo.png" alt="" width="32" height="32"><img src="logo-vazio.png" alt="" width="32" height="32"></span>ISBOOST</a>
-  <nav aria-label="Seções"><a href="#modos">O que muda</a><a href="#recursos">Recursos</a><a href="#pro">Planos</a><a href="#condicoes">Perguntas</a></nav>
+  <nav aria-label="Seções"><a href="#modos">O que muda</a><a href="#recursos">Recursos</a><a href="#pro">Planos</a><a href="#tecnicos">Para técnicos</a><a href="#condicoes">Perguntas</a></nav>
   <a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar grátis</a>
 </div></header>
 
@@ -397,6 +400,22 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
     </table>
   </div></section>
 
+  <section id="tecnicos"><div class="wrap modos">
+    <div class="lado">
+      <h2>Você conserta PCs? Leve o Pro no atendimento.</h2>
+      <p>Instale o ISBOOST no PC do cliente e digite o seu código de técnico em Configurações. O Pro completo fica liberado para o serviço, com o relatório em PDF para entregar. Depois, o programa volta sozinho à versão grátis, e o cliente continua com ela.</p>
+      <p>Cada técnico tem o próprio código. Peça o seu por mensagem no Instagram.</p>
+      <div class="row"><a class="btn" href="https://www.instagram.com/is_boost/" target="_blank" rel="noopener">Pedir código no Instagram</a></div>
+    </div>
+    <ul class="mudas" aria-label="O que acontece no PC do cliente">
+      <li><span>Ao digitar o código</span><b>Pro completo</b></li>
+      <li><span>1ª e 2ª reinicialização</span><b>Pro completo</b></li>
+      <li><span>3ª reinicialização</span><b>Versão grátis</b></li>
+      <li><span>Ajustes do Windows já aplicados</span><b>Continuam, dá para desfazer</b></li>
+      <li><span>Placa de vídeo</span><b>Volta ao padrão</b></li>
+    </ul>
+  </div></section>
+
   <section id="condicoes"><div class="wrap">
     <h2>Perguntas frequentes</h2>
     <div class="faq">
@@ -405,6 +424,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
       <details><summary>O que entra no teste grátis do Pro?</summary><p>São 3 dias corridos (72 horas) a partir do clique em "Testar o Pro", uma vez por PC. Entram o relatório em PDF, o instalador com até 3 programas e o limite de energia da placa NVIDIA. Não entram ventoinha, clock, perfis da placa nem os ajustes avançados do Windows: esses são só do Pro. Se você não ativar uma compra, o programa volta sozinho à versão grátis, sem cobrança. Os programas instalados continuam, e a placa de vídeo volta ao padrão.</p></details>
       <details><summary>Como eu ativo o Pro?</summary><p>Digite no ISBOOST o e-mail que você usou na compra. O plano de 1 PC vale para um PC; o de vários vale para até <span data-pcs>5</span>, todos com o mesmo e-mail. Nenhum dos dois expira. A ativação precisa de internet. Depois, o Pro funciona sem ela: quando há conexão, o programa só confere se a compra foi devolvida.</p></details>
       <details><summary>E se eu formatar ou trocar de PC?</summary><p>Formatou o mesmo PC: ative de novo com o mesmo e-mail. Vai trocar de PC: clique antes em "Remover deste PC" no antigo e ative no novo. Isso vale nos dois planos: no de vários PCs, remover um libera a vaga dele. Se o antigo não liga mais ou a placa-mãe mudou, fale com o suporte com o número do pedido.</p></details>
+      <details><summary>Sou técnico: como conta a reinicialização?</summary><p>Conta quando você usa "Reiniciar" no Windows e o ISBOOST abre depois, o que ele já faz sozinho ao ligar. Desligar e ligar o PC com a Inicialização Rápida do Windows não conta. Digitar o código precisa de internet, e ele não fica guardado no PC do cliente.</p></details>
       <details><summary>Quais dados ficam guardados?</summary><p>O e-mail da compra, o número do pedido e um código de cada PC ativado, que não revela o número de série. Eles servem só para a ativação e para conferir se a compra foi devolvida. No teste grátis fica só esse código do PC e a hora em que o teste começou. O pagamento fica com o Mercado Pago.</p></details>
       <details><summary>E se eu me arrepender?</summary><p>Você tem até 7 dias corridos depois da compra para desistir e receber o valor de volta, sem precisar explicar. Com a devolução, o Pro é desligado em todos os PCs da compra; a versão grátis continua, e o que você aplicou pode ser desfeito. Se o programa tiver defeito, valem também os prazos da lei. <span id="contact">O contato e os dados do vendedor ficam na página de compra.</span></p></details>
       <details><summary>O Windows avisou que o programa é desconhecido. É normal?</summary><p>Sim, porque o instalador ainda não tem certificado de empresa. Baixe só pelo link desta página. Depois, clique em "Mais informações" e em "Executar assim mesmo".</p></details>
