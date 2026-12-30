@@ -94,6 +94,9 @@ tbody th { font-weight: 400; width: 36%; }
 .no { color: var(--soft); }
 label { display: block; font-weight: 600; margin-bottom: .35rem; }
 input, textarea { width: 100%; min-height: 52px; padding: .6rem .8rem; background: var(--field); color: var(--text); border: 1px solid var(--edge); border-radius: 3px; font: 1rem "Cascadia Mono", Consolas, monospace; caret-color: var(--ac); }
+.cupom { display: flex; gap: .5rem; }
+.cupom input { flex: 1; min-width: 0; }
+.compra .cupom .btn { width: auto; margin: 0; }
 fieldset { border: 0; padding: 0; margin: 1.25rem 0 .5rem; }
 legend { padding: 0; font-weight: 600; margin-bottom: .35rem; }
 fieldset label { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin: 0; font-weight: 400; cursor: pointer; }
@@ -352,6 +355,11 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
             <label><input type="radio" name="plano" value="um" checked> 1 PC</label>
             <label><input type="radio" name="plano" value="varios"> <span>Até <span data-pcs>5</span> PCs, <span data-price="many">R$ 50,00</span> (promoção)</span></label>
           </fieldset>
+          <div>
+            <label for="cupom">Cupom de desconto (opcional)</label>
+            <div class="cupom"><input id="cupom" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cupom-msg"><button class="btn line" type="button" id="apply">Aplicar</button></div>
+            <p class="small" id="cupom-msg" role="status"></p>
+          </div>
           <button class="btn" value="pix"><span>Pagar <span id="pay-pix">R$ 15,00</span> no Pix</span></button>
           <button class="btn line" value="cartao"><span>Pagar <span id="pay-card">R$ 19,90</span> no cartão</span></button>
         </form>
@@ -471,13 +479,33 @@ const saved = () => JSON.parse(localStorage.getItem("isboost-pedido") || "null")
 const cards = () => JSON.parse(localStorage.getItem("isboost-cartoes") || "[]");
 const OFFLINE = "Sem resposta agora. Se você já pagou, deixe esta página aberta: ela tenta de novo sozinha.";
 const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-let timer, store;
+let timer, store, off; // off: preços com o cupom aplicado
 
 const many = () => document.querySelector("[name=plano]:checked").value === "varios";
 function showPrices() {
-  $("pay-pix").textContent = brl(many() ? store.precoVarios : store.preco);
-  $("pay-card").textContent = brl(many() ? store.precoVarios : store.precoCartao);
+  const p = { ...store, ...(off && { ...off, precoCartao: off.preco }) };
+  $("pay-pix").textContent = brl(many() ? p.precoVarios : p.preco);
+  $("pay-card").textContent = brl(many() ? p.precoVarios : p.precoCartao);
 }
+
+function setCoupon(prices, text = "") {
+  off = prices;
+  $("cupom-msg").textContent = text;
+  showPrices();
+}
+async function applyCoupon() {
+  const cupom = $("cupom").value.trim();
+  if (!cupom) return setCoupon();
+  let prices, text;
+  try {
+    prices = await api("api/cupom", { cupom });
+    text = `Cupom aplicado, no Pix ou no cartão: ${brl(prices.preco)} para 1 PC ou ${brl(prices.precoVarios)} para até ${store.pcsVarios} PCs.`;
+  } catch (e) { text = e.message; }
+  if ($("cupom").value.trim() === cupom) setCoupon(prices, text);
+}
+$("cupom").addEventListener("input", () => setCoupon());
+$("cupom").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyCoupon(); } }); // Enter aplica em vez de gerar o Pix
+$("apply").addEventListener("click", applyCoupon);
 
 // O cartão pode ser pago depois que a pessoa trocou para o Pix: a página continua conferindo os últimos.
 function keepCard() {
@@ -548,7 +576,7 @@ $("buy").addEventListener("submit", async (e) => {
   buttons.forEach((b) => { b.disabled = true; });
   fail();
   try {
-    const p = await api("api/" + how, { email: $("email").value.trim(), varios: many() });
+    const p = await api("api/" + how, { email: $("email").value.trim(), varios: many(), cupom: $("cupom").value.trim() });
     keepCard();
     localStorage.setItem("isboost-pedido", JSON.stringify(p));
     showOrder(p);
