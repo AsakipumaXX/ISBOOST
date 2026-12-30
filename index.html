@@ -337,7 +337,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
           <h3>ISBOOST Pro</h3>
           <p class="price"><span data-price="pix">R$ 15,00</span> <small>no Pix</small></p>
           <p>Para 1 PC, sem mensalidade. No cartão, <span data-price="card">R$ 19,90</span>: o Pix sai <span id="off">R$ 4,90</span> mais barato.</p>
-          <ul><li>Placa NVIDIA: energia, ventoinha, clock e perfis</li><li>Ajustes avançados do Windows, com aviso de risco</li><li>Instalador de programas, sem limite</li><li>Relatório do PC em PDF</li></ul>
+          <ul><li>Placa NVIDIA: energia, ventoinha, clock e perfis</li><li>Ajustes avançados do Windows, com aviso de risco</li><li>Instalador de programas, sem limite</li><li>Relatório do PC em PDF</li><li>Proteção familiar: bloqueia sites +18, com senha</li></ul>
           <div class="promo"><p><b>Promoção: até <span data-pcs>5</span> PCs por <span data-price="many">R$ 50,00</span></b></p><p>No Pix ou no cartão. São <span id="off-many">R$ 25,00</span> a menos que <span data-pcs>5</span> licenças no Pix.</p></div>
         </div>
         <div class="compra">
@@ -402,6 +402,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
           <tr><th scope="row">Instalador de programas</th><td class="no">Não</td><td>Até 3</td><td>Sem limite</td><td>Sem limite</td></tr>
           <tr><th scope="row">Placa NVIDIA: limite de energia</th><td class="no">Não</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
           <tr><th scope="row">Placa NVIDIA: ventoinha, clock e perfis</th><td class="no">Não</td><td class="no">Não</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
+          <tr><th scope="row">Proteção familiar: bloqueia sites +18</th><td class="no">Não</td><td class="no">Não</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
           <tr><th scope="row">Ajustes avançados do Windows</th><td class="no">Não</td><td class="no">Não</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
           <tr><th scope="row">Quantos PCs</th><td>Sem limite</td><td>1 vez por PC</td><td>1 PC</td><td>Até <span data-pcs>5</span></td></tr>
           <tr><th scope="row">Duração</th><td>Sem prazo</td><td>3 dias</td><td>Não expira</td><td>Não expira</td></tr>
@@ -428,12 +429,16 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
   <section id="novidades"><div class="wrap modos">
     <div class="lado">
       <h2>O que há de novo</h2>
-      <p>Versão atual: <b>2.0, compilação 70</b>, de 29 de dezembro de 2026.</p>
+      <p>Versão atual: <b>2.0, compilação 71</b>, de 30 de dezembro de 2026.</p>
       <p>Já usa o ISBOOST? Ele avisa quando sai uma versão nova e se atualiza por dentro do programa.</p>
       <div class="row"><a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar a versão atual</a><a class="btn line" href="https://github.com/AsakipumaXX/ISBOOST/releases" target="_blank" rel="noopener">Todas as versões</a></div>
     </div>
     <div>
-      <details open><summary>Compilação 70: funciona em qualquer PC</summary>
+      <details open><summary>Compilação 71: Proteção familiar</summary>
+        <p><b>Bloqueia sites +18.</b> Vale para os navegadores do PC, em qualquer rede, e só desliga com a senha que o responsável criar. Também liga a busca segura do Google no Chrome, Edge, Brave e Vivaldi. É do Pro.</p>
+        <p><b>O que ela não faz.</b> Nenhum bloqueio pega tudo: VPN, proxy e conteúdo dentro de redes sociais podem passar. A criança deve usar uma conta do Windows sem administrador.</p>
+      </details>
+      <details><summary>Compilação 70: funciona em qualquer PC</summary>
         <p><b>Nada para instalar antes.</b> O Instalador de programas, o Info CPU e o Acesso remoto usam o winget, da Microsoft, o CPU-Z, da CPUID, e o AnyDesk. Se algum faltar no seu PC, o instalador do ISBOOST pergunta e instala junto, baixando dos fabricantes. Dá para dizer não e instalar depois, dentro do programa.</p>
         <p><b>Info CPU sem o CPU-Z.</b> A tela mostra as peças que o próprio Windows informa. O CPU-Z acrescenta tensões, temperaturas e tempos da memória.</p>
         <p><b>Pesquisa do Windows sempre ligada.</b> O modo de jogo e o de desempenho não mexem mais nela. Ela só desliga se você quiser, em Ajustes.</p>
