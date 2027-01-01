@@ -209,6 +209,13 @@ h1 { position: relative; }
 #pro table { font-size: .9375rem; }
 #pro th, #pro td { padding-block: .55rem; }
 summary { font-size: 1.0625rem; padding-block: .9rem; }
+.aviso-cel { display: none; }
+.cel .aviso-cel { display: block; }
+.cab .aviso-cel, #enviado { font-size: .9375rem; margin-top: .75rem; }
+#buy .aviso-cel { margin-bottom: 1rem; padding: .75rem 1rem; background: var(--promo); border-radius: 3px; }
+.tem-cupom { border: 0; }
+.tem-cupom summary { font-size: .9375rem; font-weight: 400; padding-block: .75rem; }
+.garantia { margin-top: .75rem; }
 .pro { background: linear-gradient(140deg, #123a43, #15171a 58%); }
 @media (max-width: 900px) { .cab, .f .wrap, .placa .wrap, .planos, .pro { grid-template-columns: minmax(0, 1fr); } .placa .txt { order: 0; } .hero h1 { font-size: clamp(3.4rem, 17vw, 7rem); } .palco::before, .palco::after { inset: -6% -10%; } }
 </style>
@@ -234,7 +241,9 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
       <h1>Seu PC<br>no máximo<span class="ponto">.</span></h1>
       <div>
         <p>Para jogar, editar, programar e trabalhar com muita coisa aberta. O ISBOOST ajusta o Windows em um clique, mostra o que mudou e desfaz quando você quiser.</p>
-        <div class="row"><a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar grátis</a><a class="btn line" href="#pro">Testar o Pro por 3 dias</a></div>
+        <div class="row"><a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar grátis</a><a class="btn line" href="#pro"><span>Ver o Pro: <span data-price="pix">R$ 15,00</span>, uma vez só</span></a></div>
+        <p class="small aviso-cel">O ISBOOST é um programa para PC. Mande o link para você mesmo e abra no computador.</p>
+        <p class="small" id="enviado" role="status"></p>
       </div>
     </div>
     <div class="palco"><div class="janela" ><div class="tela">
@@ -323,7 +332,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
   </div>
 
   <section id="pro"><div class="wrap">
-    <h2>Use grátis. Pague uma vez se quiser mais.</h2>
+    <h2>Use grátis. Pague uma vez e o Pro é seu.</h2>
     <div class="planos">
       <div class="gratis">
         <h3>Grátis</h3>
@@ -336,17 +345,18 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
         <div class="valor">
           <h3>ISBOOST Pro</h3>
           <p class="price"><span data-price="pix">R$ 15,00</span> <small>no Pix</small></p>
-          <p>Para 1 PC, sem mensalidade. No cartão, <span data-price="card">R$ 19,90</span>: o Pix sai <span id="off">R$ 4,90</span> mais barato.</p>
-          <ul><li>Placa NVIDIA: energia, ventoinha, clock e perfis</li><li>Ajustes avançados do Windows, com aviso de risco</li><li>Instalador de programas, sem limite</li><li>Relatório do PC em PDF</li><li>Proteção familiar: bloqueia sites +18 e os que você escolher, com senha e histórico</li></ul>
+          <p><b>Um pagamento só, sem mensalidade, e não expira.</b> Para 1 PC. No cartão, <span data-price="card">R$ 19,90</span>: o Pix sai <span id="off">R$ 4,90</span> mais barato.</p>
+          <ul><li><b>Proteja seus filhos:</b> bloqueie sites +18 e os que você escolher, com senha e histórico</li><li><b>Formatou? Monte o PC de uma vez:</b> marque os programas na lista e ele instala em sequência</li><li><b>Controle a sua NVIDIA:</b> energia, clock, ventoinha e perfis</li><li><b>Entregue um relatório do PC em PDF,</b> claro para quem não é técnico</li><li><b>Ajustes avançados do Windows,</b> com aviso de risco</li></ul>
           <div class="promo"><p><b>Promoção: até <span data-pcs>5</span> PCs por <span data-price="many">R$ 50,00</span></b></p><p>No Pix ou no cartão. São <span id="off-many">R$ 25,00</span> a menos que <span data-pcs>5</span> licenças no Pix.</p></div>
         </div>
         <div class="compra">
-        <p id="closed">As vendas do Pro abrem em breve. A versão grátis já está disponível.</p>
+        <p id="closed">Carregando o pagamento…</p>
         <a class="btn" id="shop" hidden>Comprar o Pro</a>
         <div id="card" hidden>
           <p role="status">Já pagou com cartão? A confirmação aparece aqui sozinha. Se ainda não pagou, <a id="card-link">volte ao pagamento de <span id="card-price">R$ 19,90</span> com cartão</a> ou escolha de novo abaixo.</p>
         </div>
         <form id="buy" hidden>
+          <p class="aviso-cel"><b>Está no celular? Pode comprar por aqui.</b> Depois é só instalar no PC e ativar com o mesmo e-mail.</p>
           <label for="email">Seu e-mail</label>
           <input id="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-help">
           <p class="small" id="email-help">Confira bem: é com este e-mail que você ativa o Pro. Ele também vai para o Mercado Pago, que processa o pagamento. Ao pagar, você aceita as <a href="#condicoes">condições de compra</a>.</p>
@@ -355,13 +365,14 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
             <label><input type="radio" name="plano" value="um" checked> 1 PC</label>
             <label><input type="radio" name="plano" value="varios"> <span>Até <span data-pcs>5</span> PCs, <span data-price="many">R$ 50,00</span> (promoção)</span></label>
           </fieldset>
-          <div>
-            <label for="cupom">Cupom de desconto (opcional)</label>
+          <details class="tem-cupom"><summary>Tenho um cupom</summary>
+            <label for="cupom">Código do cupom</label>
             <div class="cupom"><input id="cupom" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cupom-msg"><button class="btn line" type="button" id="apply">Aplicar</button></div>
             <p class="small" id="cupom-msg" role="status"></p>
-          </div>
+          </details>
           <button class="btn" value="pix"><span>Pagar <span id="pay-pix">R$ 15,00</span> no Pix</span></button>
           <button class="btn line" value="cartao"><span>Pagar <span id="pay-card">R$ 19,90</span> no cartão</span></button>
+          <p class="small garantia">Pagamento pelo Mercado Pago. Você tem 7 dias para desistir e receber o dinheiro de volta.</p>
         </form>
         <div id="pix" hidden>
           <p><b id="pix-sum"></b></p>
@@ -481,7 +492,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
       <details><summary>Como eu ativo o Pro?</summary><p>Digite no ISBOOST o e-mail que você usou na compra. O plano de 1 PC vale para um PC; o de vários vale para até <span data-pcs>5</span>, todos com o mesmo e-mail. Nenhum dos dois expira. A ativação precisa de internet. Depois, o Pro funciona sem ela: quando há conexão, o programa só confere se a compra foi devolvida.</p></details>
       <details><summary>E se eu formatar ou trocar de PC?</summary><p>Formatou o mesmo PC: ative de novo com o mesmo e-mail. Vai trocar de PC: clique antes em "Remover deste PC" no antigo e ative no novo. Isso vale nos dois planos: no de vários PCs, remover um libera a vaga dele. Se o antigo não liga mais ou a placa-mãe mudou, fale com o suporte com o número do pedido.</p></details>
       <details><summary>Sou técnico: como conta a reinicialização?</summary><p>Conta quando você usa "Reiniciar" no Windows e o ISBOOST abre depois, o que ele já faz sozinho ao ligar. Desligar e ligar o PC com a Inicialização Rápida do Windows não conta. Digitar o código precisa de internet, e ele não fica guardado no PC do cliente.</p></details>
-      <details><summary>Quais dados ficam guardados?</summary><p>O e-mail da compra, o número do pedido e um código de cada PC ativado, que não revela o número de série. Eles servem só para a ativação e para conferir se a compra foi devolvida. No teste grátis fica só esse código do PC e a hora em que o teste começou. O pagamento fica com o Mercado Pago. O site conta visitas e cliques em baixar, só como total do dia, sem cookies e sem identificar você.</p></details>
+      <details><summary>Quais dados ficam guardados?</summary><p>O e-mail da compra, o número do pedido e um código de cada PC ativado, que não revela o número de série. Eles servem só para a ativação e para conferir se a compra foi devolvida. No teste grátis fica só esse código do PC e a hora em que o teste começou. O pagamento fica com o Mercado Pago. O site conta visitas, quem chega aos planos e cliques em baixar ou em mandar o link, só como total do dia, sem cookies e sem identificar você.</p></details>
       <details><summary>E se eu me arrepender?</summary><p>Você tem até 7 dias corridos depois da compra para desistir e receber o valor de volta, sem precisar explicar. Com a devolução, o Pro é desligado em todos os PCs da compra; a versão grátis continua, e o que você aplicou pode ser desfeito. Se o programa tiver defeito, valem também os prazos da lei. <span id="contact">O contato e os dados do vendedor ficam na página de compra.</span></p></details>
       <details><summary>O Windows avisou que o programa é desconhecido. É normal?</summary><p>Sim, porque o instalador ainda não tem certificado de empresa. Baixe só pelo link desta página. Depois, clique em "Mais informações" e em "Executar assim mesmo".</p></details>
       <details><summary>Os ajustes têm risco?</summary><p>Alguns têm. O programa mostra o nível de cada um e guarda o valor original para desfazer. Os avançados podem desligar proteções e atualizações do Windows: use só os que você entende.</p></details>
@@ -620,7 +631,7 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
 }));
 
 api("api/loja").then((s) => {
-  if (!s.aberta) return;
+  if (!s.aberta) { $("closed").textContent = "As vendas do Pro estão fechadas agora. A versão grátis continua disponível."; return; }
   store = s;
   const prices = { pix: s.preco, card: s.precoCartao, many: s.precoVarios };
   document.querySelectorAll("[data-price]").forEach((e) => { e.textContent = brl(prices[e.dataset.price]); });
@@ -639,6 +650,7 @@ api("api/loja").then((s) => {
 }).catch(async () => { // página de apresentação: aponta para a loja, se ela já abriu
   const { loja } = await (await fetch("loja.json")).json();
   if (!loja.startsWith("https://")) return;
+  if (new URL(loja).origin === location.origin) { $("closed").textContent = "O pagamento não carregou. Atualize a página para tentar de novo."; return; }
   $("shop").href = loja + "/#pro";
   $("shop").hidden = false;
   $("closed").hidden = true;
@@ -648,7 +660,27 @@ api("api/loja").then((s) => {
 // Contador: só soma no total do dia, sem identificar ninguém. Uma visita por aba aberta.
 const contar = (oque) => { if (location.protocol === "https:") navigator.sendBeacon("https://isboost.isboost.workers.dev/api/contar", oque); };
 try { if (!sessionStorage.contada) { sessionStorage.contada = 1; contar("visita"); } } catch { contar("visita"); }
-document.querySelectorAll('a[href$="/ISBOOST-Setup.exe"]').forEach((a) => a.addEventListener("click", () => contar("baixar")));
+// No celular o instalador não serve: o botão manda o link da página para a pessoa abrir no PC.
+const cel = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.documentElement.classList.toggle("cel", cel);
+const LINK = "https://isboost.isboost.workers.dev/";
+async function mandar() {
+  contar("enviar");
+  const texto = "ISBOOST, para abrir no PC: " + LINK;
+  const aviso = document.getElementById("enviado");
+  try {
+    if (navigator.share) return await navigator.share({ title: "ISBOOST para o PC", text: "ISBOOST, para abrir no PC:", url: LINK });
+  } catch (e) { if (e.name === "AbortError") return; } // a pessoa fechou a janela
+  try { await navigator.clipboard.writeText(texto); aviso.textContent = "Link copiado. Cole em uma conversa ou e-mail que você abre no PC."; }
+  catch { aviso.textContent = "No PC, abra: " + LINK; }
+  aviso.scrollIntoView({ block: "center" });
+}
+document.querySelectorAll('a[href$="/ISBOOST-Setup.exe"]').forEach((a) => {
+  if (cel) a.textContent = a.closest(".top") ? "Mandar para o PC" : "Mandar o link para o meu PC";
+  a.addEventListener("click", (e) => { if (cel) { e.preventDefault(); mandar(); } else contar("baixar"); });
+});
+// Quantas visitas chegam até os planos: uma vez por página aberta.
+new IntersectionObserver((v, o) => { if (v.some((x) => x.isIntersecting)) { o.disconnect(); contar("planos"); } }).observe(document.querySelector(".pro"));
 </script>
 <script>
 // Demonstração: a tela e a lista mostram o que cada modo muda.
