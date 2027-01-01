@@ -210,8 +210,9 @@ h1 { position: relative; }
 #pro th, #pro td { padding-block: .55rem; }
 summary { font-size: 1.0625rem; padding-block: .9rem; }
 .aviso-cel { display: none; }
-.cel .aviso-cel { display: block; }
-.cab .aviso-cel, #enviado { font-size: .9375rem; margin-top: .75rem; }
+.cel .aviso-cel:not([hidden]) { display: block; }
+.cab .aviso-cel { font-size: .9375rem; margin-top: .75rem; }
+#receber .btn, #enviado { margin-top: .75rem; }
 #buy .aviso-cel { margin-bottom: 1rem; padding: .75rem 1rem; background: var(--promo); border-radius: 3px; }
 .tem-cupom { border: 0; }
 .tem-cupom summary { font-size: .9375rem; font-weight: 400; padding-block: .75rem; }
@@ -242,8 +243,13 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
       <div>
         <p>Para jogar, editar, programar e trabalhar com muita coisa aberta. O ISBOOST ajusta o Windows em um clique, mostra o que mudou e desfaz quando você quiser.</p>
         <div class="row"><a class="btn" href="https://github.com/AsakipumaXX/ISBOOST/releases/latest/download/ISBOOST-Setup.exe">Baixar grátis</a><a class="btn line" href="#pro"><span>Ver o Pro: <span data-price="pix">R$ 15,00</span>, uma vez só</span></a></div>
-        <p class="small aviso-cel">O ISBOOST é um programa para PC. Mande o link para você mesmo e abra no computador.</p>
-        <p class="small" id="enviado" role="status"></p>
+        <p class="small aviso-cel">O ISBOOST é um programa para Windows: instale no computador.</p>
+        <form class="aviso-cel" id="receber" hidden>
+          <label for="para">Receba o instalador por e-mail</label>
+          <input id="para" type="email" autocomplete="email" required maxlength="200" aria-describedby="enviado">
+          <button class="btn">Enviar para o meu e-mail</button>
+          <p class="small" id="enviado" role="status"></p>
+        </form>
       </div>
     </div>
     <div class="palco"><div class="janela" ><div class="tela">
@@ -492,7 +498,7 @@ summary { font-size: 1.0625rem; padding-block: .9rem; }
       <details><summary>Como eu ativo o Pro?</summary><p>Digite no ISBOOST o e-mail que você usou na compra. O plano de 1 PC vale para um PC; o de vários vale para até <span data-pcs>5</span>, todos com o mesmo e-mail. Nenhum dos dois expira. A ativação precisa de internet. Depois, o Pro funciona sem ela: quando há conexão, o programa só confere se a compra foi devolvida.</p></details>
       <details><summary>E se eu formatar ou trocar de PC?</summary><p>Formatou o mesmo PC: ative de novo com o mesmo e-mail. Vai trocar de PC: clique antes em "Remover deste PC" no antigo e ative no novo. Isso vale nos dois planos: no de vários PCs, remover um libera a vaga dele. Se o antigo não liga mais ou a placa-mãe mudou, fale com o suporte com o número do pedido.</p></details>
       <details><summary>Sou técnico: como conta a reinicialização?</summary><p>Conta quando você usa "Reiniciar" no Windows e o ISBOOST abre depois, o que ele já faz sozinho ao ligar. Desligar e ligar o PC com a Inicialização Rápida do Windows não conta. Digitar o código precisa de internet, e ele não fica guardado no PC do cliente.</p></details>
-      <details><summary>Quais dados ficam guardados?</summary><p>O e-mail da compra, o número do pedido e um código de cada PC ativado, que não revela o número de série. Eles servem só para a ativação e para conferir se a compra foi devolvida. No teste grátis fica só esse código do PC e a hora em que o teste começou. O pagamento fica com o Mercado Pago. O site conta visitas, quem chega aos planos e cliques em baixar ou em mandar o link, só como total do dia, sem cookies e sem identificar você.</p></details>
+      <details><summary>Quais dados ficam guardados?</summary><p>O e-mail da compra, o número do pedido e um código de cada PC ativado, que não revela o número de série. Eles servem só para a ativação e para conferir se a compra foi devolvida. No teste grátis fica só esse código do PC e a hora em que o teste começou. O pagamento fica com o Mercado Pago. O site conta visitas, quem chega aos planos cliques em baixar e envios por e-mail, só como total do dia, sem cookies e sem identificar você. Se você pedir o instalador por e-mail, o endereço serve só para esse envio e a mensagem fica na caixa de enviados do ISBOOST.</p></details>
       <details><summary>E se eu me arrepender?</summary><p>Você tem até 7 dias corridos depois da compra para desistir e receber o valor de volta, sem precisar explicar. Com a devolução, o Pro é desligado em todos os PCs da compra; a versão grátis continua, e o que você aplicou pode ser desfeito. Se o programa tiver defeito, valem também os prazos da lei. <span id="contact">O contato e os dados do vendedor ficam na página de compra.</span></p></details>
       <details><summary>O Windows avisou que o programa é desconhecido. É normal?</summary><p>Sim, porque o instalador ainda não tem certificado de empresa. Baixe só pelo link desta página. Depois, clique em "Mais informações" e em "Executar assim mesmo".</p></details>
       <details><summary>Os ajustes têm risco?</summary><p>Alguns têm. O programa mostra o nível de cada um e guarda o valor original para desfazer. Os avançados podem desligar proteções e atualizações do Windows: use só os que você entende.</p></details>
@@ -633,6 +639,7 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
 api("api/loja").then((s) => {
   if (!s.aberta) { $("closed").textContent = "As vendas do Pro estão fechadas agora. A versão grátis continua disponível."; return; }
   store = s;
+  $("receber").hidden = !s.email;
   const prices = { pix: s.preco, card: s.precoCartao, many: s.precoVarios };
   document.querySelectorAll("[data-price]").forEach((e) => { e.textContent = brl(prices[e.dataset.price]); });
   document.querySelectorAll("[data-pcs]").forEach((e) => { e.textContent = s.pcsVarios; });
@@ -660,24 +667,19 @@ api("api/loja").then((s) => {
 // Contador: só soma no total do dia, sem identificar ninguém. Uma visita por aba aberta.
 const contar = (oque) => { if (location.protocol === "https:") navigator.sendBeacon("https://isboost.isboost.workers.dev/api/contar", oque); };
 try { if (!sessionStorage.contada) { sessionStorage.contada = 1; contar("visita"); } } catch { contar("visita"); }
-// No celular o instalador não serve: o botão manda o link da página para a pessoa abrir no PC.
-const cel = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-document.documentElement.classList.toggle("cel", cel);
-const LINK = "https://isboost.isboost.workers.dev/";
-async function mandar() {
-  contar("enviar");
-  const texto = "ISBOOST, para abrir no PC: " + LINK;
-  const aviso = document.getElementById("enviado");
+document.querySelectorAll('a[href$="/ISBOOST-Setup.exe"]').forEach((a) => a.addEventListener("click", () => contar("baixar")));
+// No celular o instalador não abre: a pessoa também pode receber por e-mail.
+document.documentElement.classList.toggle("cel", /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+$("receber").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const b = e.target.querySelector("button"), aviso = $("enviado");
+  b.disabled = true;
+  aviso.textContent = "Enviando…";
   try {
-    if (navigator.share) return await navigator.share({ title: "ISBOOST para o PC", text: "ISBOOST, para abrir no PC:", url: LINK });
-  } catch (e) { if (e.name === "AbortError") return; } // a pessoa fechou a janela
-  try { await navigator.clipboard.writeText(texto); aviso.textContent = "Link copiado. Cole em uma conversa ou e-mail que você abre no PC."; }
-  catch { aviso.textContent = "No PC, abra: " + LINK; }
-  aviso.scrollIntoView({ block: "center" });
-}
-document.querySelectorAll('a[href$="/ISBOOST-Setup.exe"]').forEach((a) => {
-  if (cel) a.textContent = a.closest(".top") ? "Mandar para o PC" : "Mandar o link para o meu PC";
-  a.addEventListener("click", (e) => { if (cel) { e.preventDefault(); mandar(); } else contar("baixar"); });
+    await api("api/instalador", { email: $("para").value.trim() });
+    aviso.textContent = "Enviado. Abra o e-mail no PC; se não achar, olhe o spam.";
+  } catch (err) { aviso.textContent = err.message || "Não deu para enviar. Tente de novo."; }
+  b.disabled = false;
 });
 // Quantas visitas chegam até os planos: uma vez por página aberta.
 new IntersectionObserver((v, o) => { if (v.some((x) => x.isIntersecting)) { o.disconnect(); contar("planos"); } }).observe(document.querySelector(".pro"));
